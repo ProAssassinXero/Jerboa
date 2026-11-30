@@ -4,6 +4,8 @@ public class Wall_Bounce : MonoBehaviour
 {
     public Movement playerMovement;
     public MouseLaunching mouseLaunching;
+    public float bounceLeftForce = 700f;
+    public float bounceUpForce = 500f;
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player") && mouseLaunching.isLaunched)

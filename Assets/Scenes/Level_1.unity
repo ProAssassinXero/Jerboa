@@ -328,7 +328,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 44935e1d600ca204dbc8a2fb95ffa1e4, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -621,7 +621,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 1b31ef995988d9d40bbbcbcff7edbf34, type: 2}
+  m_Material: {fileID: 6200000, guid: 32f1708e61b9498449bdac4ab4febd46, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -760,7 +760,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 1b31ef995988d9d40bbbcbcff7edbf34, type: 2}
+  m_Material: {fileID: 6200000, guid: 32f1708e61b9498449bdac4ab4febd46, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -993,7 +993,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 44935e1d600ca204dbc8a2fb95ffa1e4, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1118,8 +1118,8 @@ Transform:
   m_GameObject: {fileID: 682853847}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.79, y: 2.5358, z: 0}
-  m_LocalScale: {x: 2.3276248, y: 0.5767, z: 1}
+  m_LocalPosition: {x: 2.8092, y: 2.7385004, z: 0}
+  m_LocalScale: {x: 3.5759299, y: 0.8859841, z: 1.5363}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1230,7 +1230,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 1b31ef995988d9d40bbbcbcff7edbf34, type: 2}
+  m_Material: {fileID: 6200000, guid: 32f1708e61b9498449bdac4ab4febd46, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1379,9 +1379,15 @@ MonoBehaviour:
   mouseLaunching: {fileID: 869888955}
   playerRb: {fileID: 869888952}
   jumping: 0
-  jumpMomentum: 0
-  jumpHoldTime: 0
+  returnToGround: 0
+  highestPoint: {x: 0, y: 0}
   CanJump: 1
+  YVelocity: 0
+  XVelocity: 0
+  moveSpeed: 10
+  jumpForce: 8
+  releaseJumpForce: -0.5
+  fallForce: -2
 --- !u!58 &869888951
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1441,7 +1447,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
@@ -1642,7 +1648,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 44935e1d600ca204dbc8a2fb95ffa1e4, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1721,7 +1727,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 1b31ef995988d9d40bbbcbcff7edbf34, type: 2}
+  m_Material: {fileID: 6200000, guid: 32f1708e61b9498449bdac4ab4febd46, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1861,7 +1867,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 44935e1d600ca204dbc8a2fb95ffa1e4, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1971,6 +1977,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Wall_Bounce
   playerMovement: {fileID: 869888950}
   mouseLaunching: {fileID: 869888955}
+  bounceLeftForce: 700
+  bounceUpForce: 1500
 --- !u!1 &2021052962
 GameObject:
   m_ObjectHideFlags: 0
@@ -2014,7 +2022,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 1b31ef995988d9d40bbbcbcff7edbf34, type: 2}
+  m_Material: {fileID: 6200000, guid: 32f1708e61b9498449bdac4ab4febd46, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -2287,13 +2295,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2055834033}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.9, y: 1.8, z: 0}
-  m_LocalScale: {x: 2.7692397, y: 0.4316, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0.008664205, w: -0.9999625}
+  m_LocalPosition: {x: -5.87, y: 1.89, z: 0}
+  m_LocalScale: {x: 4.2543826, y: 0.66306704, z: 1.5363}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 47085876}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0.993}
 --- !u!61 &2055834035
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2304,7 +2312,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 32f1708e61b9498449bdac4ab4febd46, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -2503,7 +2511,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 1b31ef995988d9d40bbbcbcff7edbf34, type: 2}
+  m_Material: {fileID: 6200000, guid: 44935e1d600ca204dbc8a2fb95ffa1e4, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

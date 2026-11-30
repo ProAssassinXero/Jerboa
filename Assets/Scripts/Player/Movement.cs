@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Movement : MonoBehaviour
@@ -5,10 +6,16 @@ public class Movement : MonoBehaviour
     public MouseLaunching mouseLaunching;
     public Rigidbody2D playerRb;
     public bool jumping;
-    public bool jumpMomentum;
-    public float jumpHoldTime;
+    public bool returnToGround;
     public Vector2 highestPoint;
     public bool CanJump = true;
+    public float YVelocity;
+    public float XVelocity;
+
+    public float moveSpeed = 5f;
+    public float jumpForce = 8f;
+    public float releaseJumpForce = -0.5f;
+    public float fallForce = -2f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -19,34 +26,35 @@ public class Movement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Movement
         if (!mouseLaunching.isLaunched)
         {
             if (Input.GetKey(KeyCode.A))
             {
-                playerRb.transform.Translate(Vector2.left * Time.deltaTime * 10);
+                playerRb.AddForce(Vector2.left * moveSpeed, ForceMode2D.Impulse);
             }
             if (Input.GetKey(KeyCode.D))
             {
-                playerRb.transform.Translate(Vector2.right * Time.deltaTime * 10);
+                playerRb.AddForce(Vector2.right * moveSpeed, ForceMode2D.Impulse);
             }
+            playerRb.linearVelocityX = Mathf.Clamp(playerRb.linearVelocityX, -moveSpeed, moveSpeed);
         }
 
-        if (Input.GetKey(KeyCode.Space) && CanJump)
+        // Jumping
+        if (Input.GetKeyDown(KeyCode.Space) && CanJump && !jumping && !returnToGround)
         {
-            if (!jumping)
-            {
-                playerRb.AddForce(Vector2.up * 8, ForceMode2D.Impulse);
-                jumping = true;
-                jumpMomentum = true;
-            }
+            playerRb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            jumping = true;
         }
 
-        if (Input.GetKeyUp(KeyCode.Space))
-        {
-            playerRb.linearVelocityY = -0.5f;
-        }
-
+        // Jump Rules
         JumpRules();
+    }
+
+    void FixedUpdate()
+    {
+        XVelocity = playerRb.linearVelocityX;
+        YVelocity = playerRb.linearVelocityY;
     }
 
     public void OnCollisionEnter2D(Collision2D collision)
@@ -54,27 +62,46 @@ public class Movement : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             jumping = false;
-            jumpHoldTime = 0;
+            returnToGround = false;
             highestPoint = transform.position;
         }
     }
 
-    public void JumpHoldTime()
+    public void OnCollisionExit2D(Collision2D collision)
     {
-        playerRb.linearVelocityY = 5;
-        jumpMomentum = false;
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            jumping = true;
+            returnToGround = false;
+        }
+    }
+    public void OnCollisionStay2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            jumping = false;
+            returnToGround = false;
+        }
     }
 
     public void JumpRules()
     {
+        // If the player releases the jump button, set the velocity to a small negative value
+        if (Input.GetKeyUp(KeyCode.Space) && !returnToGround)
+        {
+            playerRb.linearVelocityY = releaseJumpForce;
+            returnToGround = true;
+        }
+        // Find the highest point of the jump
         if (jumping && playerRb.linearVelocityY > 0)
         {
             highestPoint = transform.position;
         }
-        if (transform.position.y < highestPoint.y)
+        // If the player is falling and has passed the highest point, set the velocity to a small negative value
+        if (playerRb.linearVelocityY < 0 && !returnToGround)
         {
-            playerRb.linearVelocityY = 0f;
-            playerRb.linearVelocityY = -10f;
+            playerRb.linearVelocityY = fallForce;
+            returnToGround = true;
         }
     }
 }
