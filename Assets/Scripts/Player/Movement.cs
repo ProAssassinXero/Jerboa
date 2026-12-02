@@ -4,6 +4,7 @@ using UnityEngine;
 public class Movement : MonoBehaviour
 {
     public MouseLaunching mouseLaunching;
+    public Anchor_Point anchorPoint;
     public Rigidbody2D playerRb;
     public bool jumping;
     public bool returnToGround;
@@ -27,7 +28,7 @@ public class Movement : MonoBehaviour
     void Update()
     {
         // Movement
-        if (!mouseLaunching.isLaunched)
+        if (!mouseLaunching.isLaunched && !anchorPoint.isAnchorPointActive)
         {
             if (Input.GetKey(KeyCode.A))
             {
@@ -41,7 +42,7 @@ public class Movement : MonoBehaviour
         }
 
         // Jumping
-        if (Input.GetKeyDown(KeyCode.Space) && CanJump && !jumping && !returnToGround)
+        if (Input.GetKeyDown(KeyCode.Space) && CanJump && !jumping && !returnToGround && !anchorPoint.isAnchorPointActive)
         {
             playerRb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
             jumping = true;
