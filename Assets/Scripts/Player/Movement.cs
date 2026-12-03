@@ -4,12 +4,13 @@ using UnityEngine;
 public class Movement : MonoBehaviour
 {
     public MouseLaunching mouseLaunching;
-    public Anchor_Point anchorPoint;
+    public Anchor_Point2 anchorPoint;
     public Rigidbody2D playerRb;
     public bool jumping;
     public bool returnToGround;
     public Vector2 highestPoint;
     public bool CanJump = true;
+    public bool doubleJump;
     public float YVelocity;
     public float XVelocity;
 
@@ -28,7 +29,7 @@ public class Movement : MonoBehaviour
     void Update()
     {
         // Movement
-        if (!mouseLaunching.isLaunched && !anchorPoint.isAnchorPointActive)
+        if (!mouseLaunching.isLaunched && !anchorPoint.anchorPointActive && !mouseLaunching.draggingLaunch)
         {
             if (Input.GetKey(KeyCode.A))
             {
@@ -42,8 +43,16 @@ public class Movement : MonoBehaviour
         }
 
         // Jumping
-        if (Input.GetKeyDown(KeyCode.Space) && CanJump && !jumping && !returnToGround && !anchorPoint.isAnchorPointActive)
+        if (Input.GetKeyDown(KeyCode.Space) && CanJump && !jumping && !returnToGround && !anchorPoint.anchorPointActive)
         {
+            playerRb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            jumping = true;
+            doubleJump = true;
+        }
+
+        if (Input.GetKeyDown(KeyCode.Space) && doubleJump)
+        {
+            playerRb.linearVelocity = Vector2.zero;
             playerRb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
             jumping = true;
         }

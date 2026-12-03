@@ -1,8 +1,8 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class MouseLaunching : MonoBehaviour
 {
+    public Anchor_Point2 anchorPointScript;
     public Vector2 launchDirection;
     public Vector2 mousePosition;
     public Rigidbody2D rigidbody2D;
@@ -10,6 +10,8 @@ public class MouseLaunching : MonoBehaviour
     public float launchForce = 500f;
     public float dragDistance;
     public bool isLaunched;
+    public bool draggingLaunch;
+    public bool onGround;
 
     void Awake()
     {
@@ -18,8 +20,9 @@ public class MouseLaunching : MonoBehaviour
     }
 
     // Start is called before the first frame update
-    void Start()
+    void Update()
     {
+
     }
 
     void OnMouseDown()
@@ -29,19 +32,35 @@ public class MouseLaunching : MonoBehaviour
 
     void OnMouseUp()
     {
-        launchDirection = launchDirection - (Vector2)transform.position;
-        launchDirection.Normalize();
-        isLaunched = true;
+        if (!isLaunched && onGround)
+        {
+            launchDirection = launchDirection - (Vector2)transform.position;
+            launchDirection.Normalize();
 
-        rigidbody2D.AddForce(-launchDirection * launchForce);
-        spriteRenderer.color = Color.white;
-        rigidbody2D.linearVelocity = Vector2.zero;
+            rigidbody2D.AddForce(-launchDirection * launchForce);
+            spriteRenderer.color = Color.white;
+            rigidbody2D.linearVelocity = Vector2.zero;
+            isLaunched = true;
+        }
+
+        if (anchorPointScript.anchorPointActive && isLaunched)
+        {
+            anchorPointScript.anchorPointActive = false;
+            launchDirection = launchDirection - (Vector2)transform.position;
+            launchDirection.Normalize();
+
+            rigidbody2D.AddForce(-launchDirection * launchForce);
+            spriteRenderer.color = Color.white;
+            rigidbody2D.linearVelocity = Vector2.zero;
+        }
+        draggingLaunch = false;
     }
 
     void OnMouseDrag()
     {
         mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         launchDirection = new Vector3(mousePosition.x, mousePosition.y, transform.position.z);
+        draggingLaunch = true;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -49,6 +68,14 @@ public class MouseLaunching : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isLaunched = false;
+            onGround = true;
+        }
+    }
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            onGround = false;
         }
     }
 }

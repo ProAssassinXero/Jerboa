@@ -10,8 +10,9 @@ public class Wall_Bounce : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player") && mouseLaunching.isLaunched)
         {
-            playerMovement.playerRb.AddForce(Vector2.up * 300, ForceMode2D.Force);
-            playerMovement.playerRb.AddForce(Vector2.left * 500, ForceMode2D.Force);
+            playerMovement.playerRb.linearVelocity = new Vector2(0, 0);
+            playerMovement.playerRb.AddForce(Vector2.up * bounceUpForce, ForceMode2D.Force);
+            playerMovement.playerRb.AddForce(Vector2.left * bounceLeftForce, ForceMode2D.Force);
         }
     }
 }
