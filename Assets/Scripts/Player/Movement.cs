@@ -11,13 +11,21 @@ public class Movement : MonoBehaviour
     public Vector2 highestPoint;
     public bool CanJump = true;
     public bool doubleJump;
-    public float YVelocity;
-    public float XVelocity;
+    public bool doneDoubleJump;
 
-    public float moveSpeed = 5f;
+    public float moveSpeed = 10f;
     public float jumpForce = 8f;
     public float releaseJumpForce = -0.5f;
     public float fallForce = -2f;
+
+    [Header("Player Parts")]
+
+    public bool movingLeft;
+    public bool movingRight;
+    public bool jumping_FU;
+    public bool doubleJump_FU;
+    public bool ExitingAnchorPoint;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,38 +41,91 @@ public class Movement : MonoBehaviour
         {
             if (Input.GetKey(KeyCode.A))
             {
-                playerRb.AddForce(Vector2.left * moveSpeed, ForceMode2D.Impulse);
+                movingLeft = true;
             }
+            else if (!Input.GetKeyUp(KeyCode.A))
+            {
+                movingLeft = false;
+            }
+
             if (Input.GetKey(KeyCode.D))
             {
-                playerRb.AddForce(Vector2.right * moveSpeed, ForceMode2D.Impulse);
+                movingRight = true;
             }
-            playerRb.linearVelocityX = Mathf.Clamp(playerRb.linearVelocityX, -moveSpeed, moveSpeed);
+            else if (!Input.GetKeyUp(KeyCode.D))
+            {
+                movingRight = false;
+            }
         }
 
         // Jumping
         if (Input.GetKeyDown(KeyCode.Space) && CanJump && !jumping && !returnToGround && !anchorPoint.anchorPointActive)
         {
-            playerRb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            jumping_FU = true;
+
             jumping = true;
             doubleJump = true;
         }
-
-        if (Input.GetKeyDown(KeyCode.Space) && doubleJump)
+        if (Input.GetKeyDown(KeyCode.Space) && doubleJump && jumping && !anchorPoint.anchorPointActive && !doneDoubleJump && !jumping_FU)
         {
-            playerRb.linearVelocity = Vector2.zero;
-            playerRb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            doubleJump_FU = true;
             jumping = true;
+            doneDoubleJump = true;
+        }
+
+        // Anchor point Jump/Exit 
+        if (anchorPoint.anchorPointActive && Input.GetKeyDown(KeyCode.Space))
+        {
+            ExitingAnchorPoint = true;
+
+            jumping = true;
+            mouseLaunching.isLaunched = false;
+            anchorPoint.anchorPointActive = false;
         }
 
         // Jump Rules
-        JumpRules();
+        if (anchorPoint.anchorPointActive)
+        {
+            JumpRules();
+        }
     }
 
     void FixedUpdate()
     {
-        XVelocity = playerRb.linearVelocityX;
-        YVelocity = playerRb.linearVelocityY;
+        if (movingLeft)
+        {
+            playerRb.AddForce(Vector2.left * moveSpeed, ForceMode2D.Impulse);
+            movingLeft = false;
+            movingRight = false;
+        }
+        else if (movingRight)
+        {
+            playerRb.AddForce(Vector2.right * moveSpeed, ForceMode2D.Impulse);
+            movingRight = false;
+        }
+        else if (!movingLeft && !movingRight && !anchorPoint.anchorPointActive && !mouseLaunching.isLaunched && !mouseLaunching.draggingLaunch)
+        {
+            playerRb.linearVelocityX = 0;
+        }
+
+        if (jumping_FU)
+        {
+            playerRb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            jumping_FU = false;
+        }
+        if (doubleJump_FU)
+        {
+            playerRb.linearVelocity = Vector2.zero;
+            playerRb.AddForce(Vector2.up * (jumpForce + 2), ForceMode2D.Impulse);
+            doubleJump_FU = false;
+        }
+
+        if (ExitingAnchorPoint)
+        {
+            playerRb.AddForce(Vector2.up * (jumpForce + 2), ForceMode2D.Impulse);
+            ExitingAnchorPoint = false;
+        }
+        playerRb.linearVelocityX = Mathf.Clamp(playerRb.linearVelocityX, -moveSpeed, moveSpeed);
     }
 
     public void OnCollisionEnter2D(Collision2D collision)
@@ -74,6 +135,8 @@ public class Movement : MonoBehaviour
             jumping = false;
             returnToGround = false;
             highestPoint = transform.position;
+            mouseLaunching.onGround = true;
+            doneDoubleJump = false;
         }
     }
 

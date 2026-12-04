@@ -1044,7 +1044,7 @@ GameObject:
   - component: {fileID: 682853852}
   m_Layer: 0
   m_Name: Trampoline
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1390,12 +1390,16 @@ MonoBehaviour:
   highestPoint: {x: 0, y: 0}
   CanJump: 1
   doubleJump: 0
-  YVelocity: 0
-  XVelocity: 0
+  doneDoubleJump: 0
   moveSpeed: 10
   jumpForce: 8
   releaseJumpForce: -0.5
   fallForce: -2
+  movingLeft: 0
+  movingRight: 0
+  jumping_FU: 0
+  doubleJump_FU: 0
+  ExitingAnchorPoint: 0
 --- !u!58 &869888951
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1839,6 +1843,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Anchor_Point2
   mouseLauncher: {fileID: 869888955}
+  pressedE: 0
   anchorPointActive: 0
   player: {fileID: 869888948}
 --- !u!1 &1826265358
