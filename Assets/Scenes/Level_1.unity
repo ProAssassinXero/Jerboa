@@ -281,8 +281,8 @@ Transform:
   m_GameObject: {fileID: 172680293}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.6954, y: 14.2003, z: 0}
-  m_LocalScale: {x: 3.566582, y: 1.218679, z: 1}
+  m_LocalPosition: {x: -5.4724, y: 14.2003, z: 0}
+  m_LocalScale: {x: 5.145151, y: 1.218679, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1561,6 +1561,7 @@ MonoBehaviour:
   isLaunched: 0
   draggingLaunch: 0
   onGround: 0
+  instalaunch: 0
 --- !u!1 &1156211841
 GameObject:
   m_ObjectHideFlags: 0
@@ -1843,7 +1844,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Anchor_Point2
   mouseLauncher: {fileID: 869888955}
-  pressedE: 0
   anchorPointActive: 0
   player: {fileID: 869888948}
 --- !u!1 &1826265358
@@ -2002,8 +2002,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Trajectory_Line
   player: {fileID: 869888948}
-  numberOfPoints: 130
+  numberOfPoints: 75
   points:
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
   - {x: 0, y: 0}
   - {x: 0, y: 0}
   - {x: 0, y: 0}

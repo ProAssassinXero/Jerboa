@@ -13,16 +13,12 @@ public class MouseLaunching : MonoBehaviour
     public bool draggingLaunch;
     public bool onGround;
 
+    public bool instalaunch;
+
     void Awake()
     {
         rigidbody2D = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-    }
-
-    // Start is called before the first frame update
-    void Update()
-    {
-
     }
 
     void OnMouseDown()
@@ -56,11 +52,41 @@ public class MouseLaunching : MonoBehaviour
         draggingLaunch = false;
     }
 
-    void OnMouseDrag()
+    void Update()
     {
-        mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        launchDirection = new Vector3(mousePosition.x, mousePosition.y, transform.position.z);
-        draggingLaunch = true;
+        if (Input.GetMouseButton(0))
+        {
+            mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            launchDirection = new Vector3(mousePosition.x, mousePosition.y, transform.position.z);
+            draggingLaunch = true;
+        }
+
+        if (Input.GetMouseButtonUp(0))
+        {
+            if (!isLaunched && onGround)
+            {
+                launchDirection = launchDirection - (Vector2)transform.position;
+                launchDirection.Normalize();
+
+                rigidbody2D.AddForce(-launchDirection * launchForce);
+                spriteRenderer.color = Color.white;
+                rigidbody2D.linearVelocity = Vector2.zero;
+                isLaunched = true;
+            }
+
+            if (anchorPointScript.anchorPointActive && isLaunched)
+            {
+                anchorPointScript.anchorPointActive = false;
+                launchDirection = launchDirection - (Vector2)transform.position;
+                launchDirection.Normalize();
+
+                rigidbody2D.AddForce(-launchDirection * launchForce);
+                spriteRenderer.color = Color.white;
+                rigidbody2D.linearVelocity = Vector2.zero;
+            }
+            draggingLaunch = false;
+        }
+
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

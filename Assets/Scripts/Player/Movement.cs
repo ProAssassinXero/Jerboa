@@ -84,7 +84,7 @@ public class Movement : MonoBehaviour
         }
 
         // Jump Rules
-        if (anchorPoint.anchorPointActive)
+        if (!anchorPoint.anchorPointActive && !mouseLaunching.draggingLaunch)
         {
             JumpRules();
         }

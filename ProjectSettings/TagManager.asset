@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Ground
   - Breakable
+  - Button
   layers:
   - Default
   - TransparentFX

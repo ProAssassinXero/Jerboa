@@ -27,11 +27,11 @@ public class Trajectory_Line : MonoBehaviour
         playerGravity = playerMovement.playerRb.gravityScale;
     }
 
-    void Update()
+    void OnMouseDrag()
     {
         playerGravity = playerMovement.playerRb.gravityScale;
 
-        if (mouseLaunching.draggingLaunch)
+        if (mouseLaunching.draggingLaunch && !mouseLaunching.isLaunched && mouseLaunching.onGround)
         {
             Vector2 startPos = player.transform.position;
             points[0] = startPos;
