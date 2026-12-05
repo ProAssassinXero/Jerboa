@@ -28,7 +28,7 @@ public class MouseLaunching : MonoBehaviour
 
     void OnMouseUp()
     {
-        if (!isLaunched && onGround)
+        if ((!isLaunched && onGround) || (anchorPointScript.anchorPointActive && isLaunched))
         {
             launchDirection = launchDirection - (Vector2)transform.position;
             launchDirection.Normalize();
@@ -37,17 +37,6 @@ public class MouseLaunching : MonoBehaviour
             spriteRenderer.color = Color.white;
             rigidbody2D.linearVelocity = Vector2.zero;
             isLaunched = true;
-        }
-
-        if (anchorPointScript.anchorPointActive && isLaunched)
-        {
-            anchorPointScript.anchorPointActive = false;
-            launchDirection = launchDirection - (Vector2)transform.position;
-            launchDirection.Normalize();
-
-            rigidbody2D.AddForce(-launchDirection * launchForce);
-            spriteRenderer.color = Color.white;
-            rigidbody2D.linearVelocity = Vector2.zero;
         }
         draggingLaunch = false;
     }
@@ -63,30 +52,28 @@ public class MouseLaunching : MonoBehaviour
 
         if (Input.GetMouseButtonUp(0))
         {
-            if (!isLaunched && onGround)
+            if ((!isLaunched && onGround) || (anchorPointScript.anchorPointActive && isLaunched))
             {
                 launchDirection = launchDirection - (Vector2)transform.position;
                 launchDirection.Normalize();
 
                 rigidbody2D.AddForce(-launchDirection * launchForce);
-                spriteRenderer.color = Color.white;
+                spriteRenderer.color = Color.purple;
                 rigidbody2D.linearVelocity = Vector2.zero;
                 isLaunched = true;
             }
 
-            if (anchorPointScript.anchorPointActive && isLaunched)
-            {
-                anchorPointScript.anchorPointActive = false;
-                launchDirection = launchDirection - (Vector2)transform.position;
-                launchDirection.Normalize();
-
-                rigidbody2D.AddForce(-launchDirection * launchForce);
-                spriteRenderer.color = Color.white;
-                rigidbody2D.linearVelocity = Vector2.zero;
-            }
             draggingLaunch = false;
         }
 
+        if (onGround)
+        {
+            isLaunched = false;
+        }
+        else
+        {
+            isLaunched = true;
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

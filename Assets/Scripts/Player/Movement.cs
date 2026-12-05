@@ -37,7 +37,7 @@ public class Movement : MonoBehaviour
     void Update()
     {
         // Movement
-        if (!mouseLaunching.isLaunched && !anchorPoint.anchorPointActive && !mouseLaunching.draggingLaunch)
+        if ((!mouseLaunching.isLaunched || mouseLaunching.onGround) && !anchorPoint.anchorPointActive && !mouseLaunching.draggingLaunch)
         {
             if (Input.GetKey(KeyCode.A))
             {
