@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class MouseLaunching : MonoBehaviour
@@ -26,53 +27,53 @@ public class MouseLaunching : MonoBehaviour
         spriteRenderer.color = Color.red;
     }
 
-    void OnMouseUp()
-    {
-        if ((!isLaunched && onGround) || (anchorPointScript.anchorPointActive && isLaunched))
-        {
-            launchDirection = launchDirection - (Vector2)transform.position;
-            launchDirection.Normalize();
-
-            rigidbody2D.AddForce(-launchDirection * launchForce);
-            spriteRenderer.color = Color.white;
-            rigidbody2D.linearVelocity = Vector2.zero;
-            isLaunched = true;
-        }
-        draggingLaunch = false;
-    }
-
     void Update()
     {
         if (Input.GetMouseButton(0))
         {
             mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             launchDirection = new Vector3(mousePosition.x, mousePosition.y, transform.position.z);
-            draggingLaunch = true;
+            if (onGround)
+            {
+                draggingLaunch = true;
+            }
         }
 
         if (Input.GetMouseButtonUp(0))
         {
             if ((!isLaunched && onGround) || (anchorPointScript.anchorPointActive && isLaunched))
             {
+                // Calculate the launch direction and normalize it
                 launchDirection = launchDirection - (Vector2)transform.position;
                 launchDirection.Normalize();
 
+                // Apply force in the opposite direction of the launchDirection
                 rigidbody2D.AddForce(-launchDirection * launchForce);
                 spriteRenderer.color = Color.purple;
                 rigidbody2D.linearVelocity = Vector2.zero;
                 isLaunched = true;
+
+                // Detect if player is still on the ground and reset isLaunched after a short delay
+                StartCoroutine(LaunchCoroutine());
             }
 
+            // Set draggingLaunch to false after launching
             draggingLaunch = false;
         }
 
-        if (onGround)
+        // Reset isLaunched if the player is on the ground and has finished jumping
+        if (onGround && isLaunched && GetComponent<Movement>().jumping_FU == true)
         {
             isLaunched = false;
         }
-        else
+    }
+
+    public IEnumerator LaunchCoroutine()
+    {
+        yield return new WaitForSeconds(0.1f);
+        if (isLaunched && onGround)
         {
-            isLaunched = true;
+            isLaunched = false;
         }
     }
 
@@ -82,13 +83,16 @@ public class MouseLaunching : MonoBehaviour
         {
             isLaunched = false;
             onGround = true;
+            anchorPointScript.leftTheAnchorPoint = true;
         }
     }
-    private void OnCollisionExit2D(Collision2D collision)
+
+    void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground"))
         {
             onGround = false;
+            draggingLaunch = false;
         }
     }
 }

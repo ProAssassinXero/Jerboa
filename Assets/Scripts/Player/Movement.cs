@@ -37,7 +37,7 @@ public class Movement : MonoBehaviour
     void Update()
     {
         // Movement
-        if ((!mouseLaunching.isLaunched || mouseLaunching.onGround) && !anchorPoint.anchorPointActive && !mouseLaunching.draggingLaunch)
+        if (((!mouseLaunching.isLaunched || mouseLaunching.onGround) && !anchorPoint.anchorPointActive && !mouseLaunching.draggingLaunch) || doneDoubleJump)
         {
             if (Input.GetKey(KeyCode.A))
             {
@@ -65,6 +65,7 @@ public class Movement : MonoBehaviour
 
             jumping = true;
             doubleJump = true;
+            mouseLaunching.isLaunched = false;
         }
         if (Input.GetKeyDown(KeyCode.Space) && doubleJump && jumping && !anchorPoint.anchorPointActive && !doneDoubleJump && !jumping_FU)
         {
@@ -84,10 +85,10 @@ public class Movement : MonoBehaviour
         }
 
         // Jump Rules
-        if (!anchorPoint.anchorPointActive && !mouseLaunching.draggingLaunch)
+        /*if (!anchorPoint.anchorPointActive && !mouseLaunching.draggingLaunch)
         {
             JumpRules();
-        }
+        }*/
     }
 
     void FixedUpdate()
@@ -103,7 +104,7 @@ public class Movement : MonoBehaviour
             playerRb.AddForce(Vector2.right * moveSpeed, ForceMode2D.Impulse);
             movingRight = false;
         }
-        else if (!movingLeft && !movingRight && !anchorPoint.anchorPointActive && !mouseLaunching.isLaunched && !mouseLaunching.draggingLaunch)
+        else if ((!movingLeft && !movingRight && !anchorPoint.anchorPointActive && !mouseLaunching.isLaunched && !mouseLaunching.draggingLaunch) || doneDoubleJump)
         {
             playerRb.linearVelocityX = 0;
         }

@@ -3,8 +3,8 @@ using UnityEngine;
 public class Anchor_Point2 : MonoBehaviour
 {
     public MouseLaunching mouseLauncher;
-    //public bool pressedE;
     public bool anchorPointActive;
+    public bool leftTheAnchorPoint;
     public GameObject player;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -15,7 +15,7 @@ public class Anchor_Point2 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (anchorPointActive && Input.GetMouseButton(0))
+        if (anchorPointActive && Input.GetMouseButton(0) && leftTheAnchorPoint == true)
         {
             player.transform.position = transform.position;
             player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
@@ -28,6 +28,16 @@ public class Anchor_Point2 : MonoBehaviour
         {
             anchorPointActive = true;
             mouseLauncher.isLaunched = true;
+            leftTheAnchorPoint = true;
+        }
+    }
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            anchorPointActive = true;
+            mouseLauncher.isLaunched = true;
+            leftTheAnchorPoint = true;
         }
     }
     private void OnTriggerExit2D(Collider2D collision)
@@ -35,6 +45,7 @@ public class Anchor_Point2 : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             anchorPointActive = false;
+            leftTheAnchorPoint = true;
         }
     }
 }
