@@ -111,7 +111,7 @@ public class Movement : MonoBehaviour
 
         if (jumping_FU)
         {
-            playerRb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            playerRb.linearVelocityY = jumpForce;
             jumping_FU = false;
         }
         if (doubleJump_FU)
