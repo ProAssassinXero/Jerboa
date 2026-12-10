@@ -15,10 +15,15 @@ public class Anchor_Point2 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (anchorPointActive && Input.GetMouseButton(0) && leftTheAnchorPoint == true)
+        if (anchorPointActive && Input.GetMouseButton(0) && !leftTheAnchorPoint)
         {
             player.transform.position = transform.position;
             player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        }
+
+        if (anchorPointActive && Input.GetMouseButtonUp(0))
+        {
+            leftTheAnchorPoint = true;
         }
     }
 
@@ -27,25 +32,29 @@ public class Anchor_Point2 : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             anchorPointActive = true;
+            leftTheAnchorPoint = false;
             mouseLauncher.isLaunched = true;
-            leftTheAnchorPoint = true;
         }
     }
-    private void OnTriggerStay2D(Collider2D collision)
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        mouseLauncher.isLaunched = false;
+    }
+
+    /*private void OnTriggerStay2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
             anchorPointActive = true;
             mouseLauncher.isLaunched = true;
-            leftTheAnchorPoint = true;
         }
-    }
+    }*/
+
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
             anchorPointActive = false;
-            leftTheAnchorPoint = true;
         }
     }
 }

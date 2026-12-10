@@ -29,7 +29,7 @@ public class MouseLaunching : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetMouseButton(0))
+        if (Input.GetMouseButton(0) || (Input.GetMouseButton(0) && anchorPointScript.leftTheAnchorPoint))
         {
             mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             launchDirection = new Vector3(mousePosition.x, mousePosition.y, transform.position.z);
@@ -41,7 +41,7 @@ public class MouseLaunching : MonoBehaviour
 
         if (Input.GetMouseButtonUp(0))
         {
-            if ((!isLaunched && onGround) || (anchorPointScript.anchorPointActive && isLaunched))
+            if ((!isLaunched && onGround) || (isLaunched && anchorPointScript.anchorPointActive))
             {
                 // Calculate the launch direction and normalize it
                 launchDirection = launchDirection - (Vector2)transform.position;
@@ -56,18 +56,18 @@ public class MouseLaunching : MonoBehaviour
                 // Detect if player is still on the ground and reset isLaunched after a short delay
                 StartCoroutine(LaunchCoroutine());
             }
-
             // Set draggingLaunch to false after launching
             draggingLaunch = false;
         }
 
         // Reset isLaunched if the player is on the ground and has finished jumping
-        if (onGround && isLaunched && GetComponent<Movement>().jumping_FU == true)
+        if ((onGround && isLaunched && GetComponent<Movement>().jumping_FU))
         {
             isLaunched = false;
         }
     }
 
+    // Coroutine to reset isLaunched after a short delay
     public IEnumerator LaunchCoroutine()
     {
         yield return new WaitForSeconds(0.1f);
@@ -76,10 +76,10 @@ public class MouseLaunching : MonoBehaviour
             isLaunched = false;
         }
     }
-
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
+        // Reset isLaunched when the player collides with the ground or a jump pad
+        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Jumppad"))
         {
             isLaunched = false;
             onGround = true;
@@ -89,7 +89,8 @@ public class MouseLaunching : MonoBehaviour
 
     void OnCollisionExit2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
+        // Set onGround to false when the player leaves the ground or a jump pad
+        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Jumppad"))
         {
             onGround = false;
             draggingLaunch = false;

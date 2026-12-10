@@ -59,7 +59,6 @@ public class Anchor_Point : MonoBehaviour
 
         playerVelocity = playerRb.linearVelocity;
         playerVelocity.x = Mathf.Clamp(playerVelocity.x, -playerSpeedLimit, playerSpeedLimit);
-        playerVelocity.y = Mathf.Clamp(playerVelocity.y, -playerSpeedLimit, playerSpeedLimit);
     }
 
     void OnTriggerEnter2D(Collider2D collision)

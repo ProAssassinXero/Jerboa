@@ -4,8 +4,7 @@ public class Jump_Pad : MonoBehaviour
 {
     public Movement playerMovement;
     public Vector2 playerVelocity;
-    public float jumpForce = 1;
-    public float jumpForce_Clamp;
+    public float jumpForce;
     public bool touch;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -23,8 +22,13 @@ public class Jump_Pad : MonoBehaviour
         if (touch)
         {
             playerMovement.jumping = true;
-            jumpForce_Clamp = Mathf.Clamp(playerVelocity.y, 10, 20);
-            playerMovement.playerRb.AddForce(Vector2.up * jumpForce_Clamp, ForceMode2D.Impulse);
+            playerMovement.playerRb.linearVelocityY = 0;
+
+            if (playerMovement.playerRb.linearVelocityY == 0 && touch)
+            {
+                playerMovement.playerRb.linearVelocityY = jumpForce;
+            }
+
         }
     }
 
