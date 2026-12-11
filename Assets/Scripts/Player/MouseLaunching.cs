@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class MouseLaunching : MonoBehaviour
 {
+    public Anchor_Point_Manager anchorPointManagerScript;
     public Anchor_Point2 anchorPointScript;
     public Vector2 launchDirection;
     public Vector2 mousePosition;
@@ -20,6 +21,7 @@ public class MouseLaunching : MonoBehaviour
     {
         rigidbody2D = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        anchorPointManagerScript = GetComponent<Anchor_Point_Manager>();
     }
 
     void OnMouseDown()
@@ -29,6 +31,15 @@ public class MouseLaunching : MonoBehaviour
 
     void Update()
     {
+        if (anchorPointManagerScript.anchor_Point2 == null)
+        {
+            return;
+        }
+        else
+        {
+            anchorPointScript = anchorPointManagerScript.anchor_Point2;
+        }
+
         if (Input.GetMouseButton(0) || (Input.GetMouseButton(0) && anchorPointScript.leftTheAnchorPoint))
         {
             mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);

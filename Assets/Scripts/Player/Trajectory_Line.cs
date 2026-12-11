@@ -9,6 +9,7 @@ public class Trajectory_Line : MonoBehaviour
     public Vector2[] points;
     public float curveLength = 3.5f;
     public LineRenderer lineRender;
+    public Anchor_Point_Manager anchorPointManagerScript;
     public Anchor_Point2 anchorPointScript;
     public MouseLaunching mouseLaunching;
     public Movement playerMovement;
@@ -19,6 +20,8 @@ public class Trajectory_Line : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
+        anchorPointManagerScript = player.GetComponent<Anchor_Point_Manager>();
+        anchorPointScript = anchorPointManagerScript.anchor_Point2;
         mouseLaunching = player.GetComponent<MouseLaunching>();
         playerMovement = player.GetComponent<Movement>();
         points = new Vector2[numberOfPoints];
@@ -31,6 +34,15 @@ public class Trajectory_Line : MonoBehaviour
 
     private void Update()
     {
+        if (anchorPointManagerScript.anchor_Point2 == null)
+        {
+            return;
+        }
+        else
+        {
+            anchorPointScript = anchorPointManagerScript.anchor_Point2;
+        }
+
         if (Input.GetMouseButton(0))
         {
             playerGravity = playerMovement.playerRb.gravityScale;

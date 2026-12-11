@@ -10,6 +10,7 @@ public class Anchor_Point2 : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
+        mouseLauncher = player.GetComponent<MouseLaunching>();
     }
 
     // Update is called once per frame

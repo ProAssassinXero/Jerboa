@@ -22,7 +22,7 @@ public class CameraSystem : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        gameObject.transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, gameObject.transform.position.z);
+        gameObject.transform.position = new Vector3(Mathf.Lerp(gameObject.transform.position.x, playerTransform.position.x, Time.deltaTime * 5), Mathf.Lerp(gameObject.transform.position.y, playerTransform.position.y, Time.deltaTime * 5), gameObject.transform.position.z);
 
         if (Input.GetKey(KeyCode.R))
         {

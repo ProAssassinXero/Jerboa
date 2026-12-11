@@ -3,11 +3,11 @@ using UnityEngine;
 public class Anchor_Point_Manager : MonoBehaviour
 {
     public Anchor_Point2 anchor_Point2;
-    void Update()
+
+    private void Start()
     {
+        anchor_Point2 = GameObject.FindGameObjectWithTag("AnchorPoint").GetComponent<Anchor_Point2>();
     }
-
-
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("AnchorPoint"))
