@@ -7,6 +7,13 @@ public class Wall_Bounce : MonoBehaviour
     public float bounceForce = 700f;
     public float bounceUpForce = 500f;
     public bool bounceDirection;
+
+    void Start()
+    {
+        playerMovement = GameObject.FindGameObjectWithTag("Player").GetComponent<Movement>();
+        mouseLaunching = GameObject.FindGameObjectWithTag("Player").GetComponent<MouseLaunching>();
+    }
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (bounceDirection)

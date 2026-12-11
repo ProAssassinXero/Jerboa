@@ -102,6 +102,8 @@ public class Movement : MonoBehaviour
             {
                 jumping = false;
                 doubleJump = false;
+                doneDoubleJump = false;
+                mouseLaunching.isLaunched = true;
             }
 
             //Anchor point Jump/Exit 
