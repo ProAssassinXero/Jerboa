@@ -10,6 +10,8 @@ TagManager:
   - Jumppad
   - AnchorPoint
   - AnchorPointManager
+  - StartFloor
+  - DeathScreen
   layers:
   - Default
   - TransparentFX

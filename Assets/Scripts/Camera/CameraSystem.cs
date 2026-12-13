@@ -26,7 +26,7 @@ public class CameraSystem : MonoBehaviour
 
         if (Input.GetKey(KeyCode.R))
         {
-            Camera.main.orthographicSize = Mathf.Lerp(Camera.main.orthographicSize, 20, Time.deltaTime * 10);
+            Camera.main.orthographicSize = Mathf.Lerp(Camera.main.orthographicSize, 30, Time.deltaTime * 10);
         }
 
         if (Input.GetKeyUp(KeyCode.R))

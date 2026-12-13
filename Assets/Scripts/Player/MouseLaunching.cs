@@ -9,7 +9,7 @@ public class MouseLaunching : MonoBehaviour
     public Vector2 mousePosition;
     public Rigidbody2D rigidbody2D;
     public SpriteRenderer spriteRenderer;
-    public float launchForce = 500f;
+    public float launchForce = 1500f;
     public float dragDistance;
     public bool isLaunched;
     public bool draggingLaunch;
@@ -26,7 +26,6 @@ public class MouseLaunching : MonoBehaviour
 
     void OnMouseDown()
     {
-        spriteRenderer.color = Color.red;
     }
 
     void Update()
@@ -60,8 +59,6 @@ public class MouseLaunching : MonoBehaviour
 
                 // Apply force in the opposite direction of the launchDirection
                 rigidbody2D.AddForce(-launchDirection * launchForce);
-                spriteRenderer.color = Color.purple;
-                rigidbody2D.linearVelocity = Vector2.zero;
                 isLaunched = true;
 
                 // Detect if player is still on the ground and reset isLaunched after a short delay
@@ -95,6 +92,14 @@ public class MouseLaunching : MonoBehaviour
             isLaunched = false;
             onGround = true;
             anchorPointScript.leftTheAnchorPoint = true;
+        }
+    }
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        // Reset isLaunched when the player collides with the ground or a jump pad
+        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Jumppad"))
+        {
+            onGround = true;
         }
     }
 
