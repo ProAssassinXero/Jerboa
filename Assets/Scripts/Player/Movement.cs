@@ -130,8 +130,8 @@ public class Movement : MonoBehaviour
             if (anchorPointScript.anchorPointActive && Input.GetKeyDown(KeyCode.Space))
             {
                 ExitingAnchorPoint = true;
-
                 jumping = true;
+                doubleJump = true;
                 mouseLaunching.isLaunched = false;
                 anchorPointScript.anchorPointActive = false;
             }
