@@ -347,6 +347,7 @@ MonoBehaviour:
   CanJump: 1
   doubleJump: 0
   doneDoubleJump: 0
+  xVelocityClamp: 20
   moveSpeed: 10
   jumpImpulse: 50
   jumpForce: 8

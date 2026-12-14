@@ -8,5 +8,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level_1.unity
     guid: 3422ddcab4e2b1f4cb1ac41973494752
+  - enabled: 1
+    path: Assets/Scenes/Gaibi]/gggg.unity
+    guid: eaddc6823bb20d64b8c0082839c109fa
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
