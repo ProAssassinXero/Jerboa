@@ -96,7 +96,7 @@ TextureImporter:
     maxTextureSize: 16384
     resizeAlgorithm: 1
     textureFormat: -1
-    textureCompression: 2
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -137,10 +137,10 @@ TextureImporter:
       name: Wall_0
       rect:
         serializedVersion: 2
-        x: 1633
-        y: 1568
-        width: 95
-        height: 1319
+        x: 1620
+        y: 1566
+        width: 108
+        height: 1323
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +159,10 @@ TextureImporter:
       name: Wall_1
       rect:
         serializedVersion: 2
-        x: 1754
-        y: 1565
-        width: 110
-        height: 1325
+        x: 1755
+        y: 1566
+        width: 108
+        height: 1323
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +181,10 @@ TextureImporter:
       name: Wall_2
       rect:
         serializedVersion: 2
-        x: 1889
-        y: 1565
-        width: 110
-        height: 1325
+        x: 1890
+        y: 1566
+        width: 108
+        height: 1323
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +203,10 @@ TextureImporter:
       name: Wall_3
       rect:
         serializedVersion: 2
-        x: 2024
-        y: 1565
-        width: 110
-        height: 1325
+        x: 2025
+        y: 1566
+        width: 108
+        height: 1323
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,10 +225,10 @@ TextureImporter:
       name: Wall_4
       rect:
         serializedVersion: 2
-        x: 2280
-        y: 1565
-        width: 110
-        height: 1325
+        x: 2281
+        y: 1566
+        width: 108
+        height: 1323
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +247,10 @@ TextureImporter:
       name: Wall_5
       rect:
         serializedVersion: 2
-        x: 2415
-        y: 1565
-        width: 110
-        height: 1325
+        x: 2416
+        y: 1566
+        width: 108
+        height: 1323
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +269,10 @@ TextureImporter:
       name: Wall_6
       rect:
         serializedVersion: 2
-        x: 2550
-        y: 1565
-        width: 110
-        height: 1325
+        x: 2551
+        y: 1566
+        width: 108
+        height: 1323
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,10 +291,10 @@ TextureImporter:
       name: Wall_7
       rect:
         serializedVersion: 2
-        x: 2685
-        y: 1565
-        width: 110
-        height: 1325
+        x: 2686
+        y: 1566
+        width: 108
+        height: 1323
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -321,7 +321,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Wall_0: -5356574185940491189
       Wall_1: 7088962694465329434

@@ -14,6 +14,7 @@ TagManager:
   - DeathScreen
   - MainMenu
   - LevelSelection
+  - Credits
   layers:
   - Default
   - TransparentFX

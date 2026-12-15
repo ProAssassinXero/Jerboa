@@ -12,17 +12,16 @@ public class UIController : MonoBehaviour
     public bool returnToMainMenu;
     public bool resetToNewLocation;
     public bool pressedReset;
+    public bool creditsOpen;
     public Animator playerCharAnimator;
     public GameObject playerCharacter;
     public GameObject levelSelection;
     public Vector2 mainMenuStartPos;
+    public Vector2 creditsStartPos;
+    public float creditsYPos;
     public float playerCharacterStartPosX;
 
-
-    public GameObject buttonPressSound;
-    public GameObject credits;
-    public GameObject MainCredits;
-    public GameObject thirdpartyCredits;
+    public GameObject Credits;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -35,10 +34,15 @@ public class UIController : MonoBehaviour
         mainMenuStartPos = mainMenu.transform.position;
         // level selection
         levelSelection = GameObject.FindGameObjectWithTag("LevelSelection");
-        //levelSelection.SetActive(false);
+        // credits
+        Credits = GameObject.FindGameObjectWithTag("Credits");
+        creditsStartPos = Credits.transform.localPosition;
+        Credits.SetActive(false);
+
     }
     void Update()
     {
+        // Main menu start game_____________________________________________________________________________
         if (StartGameBool)
         {
             Vector2 xPos = mainMenu.transform.position;
@@ -59,6 +63,7 @@ public class UIController : MonoBehaviour
                 doneDisable = false;
             }
         }
+        // Main menu return to main menu_____________________________________________________________________________
         if (returnToMainMenu && !resetToNewLocation && !StartGameBool)
         {
             playerCharacter.SetActive(true);
@@ -72,17 +77,26 @@ public class UIController : MonoBehaviour
             playerCharacter.transform.position = Vector2.MoveTowards(playerCharacter.transform.position, new Vector2(playerCharacterStartPosX, playerCharacter.transform.position.y), Time.deltaTime * 500f);
         }
 
-        if (playerCharacter.transform.position.x >= playerCharacterStartPosX - 1 && playerCharacter.transform.position.x <= playerCharacterStartPosX + 1)
+        // Resetting the game state when player character and main menu are back to their starting positions
+        if (playerCharacter.transform.position.x >= playerCharacterStartPosX - 1 && playerCharacter.transform.position.x <= playerCharacterStartPosX + 1 && mainMenu.transform.position.x >= mainMenuStartPos.x - 1 && mainMenu.transform.position.x <= mainMenuStartPos.x + 1)
         {
             playerCharAnimator.SetBool("StartGame", false);
-            doneDisable = false;
-        }
-        if (mainMenu.transform.position.x >= mainMenuStartPos.x - 1 && mainMenu.transform.position.x <= mainMenuStartPos.x + 1)
-        {
             doneDisable = false;
             pressedReset = false;
             returnToMainMenu = false;
         }
+
+        // Credits & Special Thanks_____________________________________________________________________________
+        if (creditsOpen)
+        {
+            Credits.SetActive(true);
+            Credits.transform.localPosition = new Vector2(Credits.transform.localPosition.x, Mathf.MoveTowards(Credits.transform.localPosition.y, creditsStartPos.y, Time.deltaTime * 1000f));
+        }
+        else if (!creditsOpen)
+        {
+            Credits.transform.localPosition = new Vector2(Credits.transform.localPosition.x, Mathf.MoveTowards(Credits.transform.localPosition.y, 450f, Time.deltaTime * 1000f));
+        }
+
     }
 
     // Main menu_____________________________________________________________________________
@@ -128,42 +142,24 @@ public class UIController : MonoBehaviour
         StopAllCoroutines();
     }
 
-
-
-
-
-
-
-    // Update is called once per frame
-    public void MainMenu()
+    // Credits & Special Thanks_____________________________________________________________________________
+    public void OpenCredits()
     {
-        SceneManager.LoadScene(0);
-        Instantiate(buttonPressSound, transform.position, Quaternion.identity);
+        creditsOpen = true;
     }
 
     public void CloseCredits()
     {
-        credits.SetActive(false);
-        Instantiate(buttonPressSound, transform.position, Quaternion.identity);
-    }
-    public void OpenCredits()
-    {
-        credits.SetActive(true);
-        Instantiate(buttonPressSound, transform.position, Quaternion.identity);
+        creditsOpen = false;
     }
 
-    public void ForwardToThirdpartyCredits()
-    {
-        thirdpartyCredits.SetActive(true);
-        MainCredits.SetActive(false);
-    }
-    public void BackToMainCredits()
-    {
-        thirdpartyCredits.SetActive(false);
-        MainCredits.SetActive(true);
-    }
+
+
+
+    // Quit game_____________________________________________________________________________
     public void QuitGame()
     {
         Application.Quit();
+        UnityEditor.EditorApplication.isPlaying = false;
     }
 }
