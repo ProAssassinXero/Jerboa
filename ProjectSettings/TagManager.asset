@@ -12,6 +12,8 @@ TagManager:
   - AnchorPointManager
   - StartFloor
   - DeathScreen
+  - MainMenu
+  - LevelSelection
   layers:
   - Default
   - TransparentFX

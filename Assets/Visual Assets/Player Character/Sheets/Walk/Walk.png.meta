@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -82,9 +82,9 @@ TextureImporter:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 16384
-    resizeAlgorithm: 0
+    resizeAlgorithm: 1
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -122,89 +122,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Right Walk_0
+      name: Walk_0
       rect:
         serializedVersion: 2
-        x: 109
+        x: 0
         y: 0
-        width: 122
-        height: 311
+        width: 320
+        height: 350
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 803d1ba236f0bab50800000000000000
-      internalID: 6605390197061440264
+      spriteID: 6848af4bea17f384eb3d2a2731506fa7
+      internalID: 609468373
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Right Walk_1
+      name: Walk_1
       rect:
         serializedVersion: 2
-        x: 429
+        x: 320
         y: 0
-        width: 122
-        height: 291
+        width: 320
+        height: 350
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3c0ce358d918da050800000000000000
-      internalID: 5813445207550509251
+      spriteID: fdb9623111e68844ba389a33fc56d5df
+      internalID: -269532686
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Right Walk_2
+      name: Walk_2
       rect:
         serializedVersion: 2
-        x: 709
-        y: 19
-        width: 152
-        height: 282
+        x: 640
+        y: 0
+        width: 320
+        height: 350
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 278ff3bd51f671e10800000000000000
-      internalID: 2168323885265582194
+      spriteID: 832ae6ceddc08dc40b9dc21c34394377
+      internalID: -654884226
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Right Walk_3
+      name: Walk_3
       rect:
         serializedVersion: 2
-        x: 1049
+        x: 960
         y: 0
-        width: 132
-        height: 311
+        width: 320
+        height: 350
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b8be16d8dcb0276d0800000000000000
-      internalID: -2994317824779752565
+      spriteID: e039b71579c09e24a949b108a9b6c794
+      internalID: 552959313
       vertices: []
       indices: 
       edges: []
@@ -213,7 +213,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 84c4ae9b24e701340b437606b79b2313
     internalID: 0
     vertices: []
     indices: 
@@ -221,12 +221,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":1.0},"gridSpriteSize":{"x":320.0,"y":350.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Right Walk_0: 6605390197061440264
-      Right Walk_1: 5813445207550509251
-      Right Walk_2: 2168323885265582194
-      Right Walk_3: -2994317824779752565
+      Walk_0: 609468373
+      Walk_1: -269532686
+      Walk_2: -654884226
+      Walk_3: 552959313
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
