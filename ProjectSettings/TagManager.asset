@@ -15,6 +15,7 @@ TagManager:
   - MainMenu
   - LevelSelection
   - Credits
+  - PauseMenu
   layers:
   - Default
   - TransparentFX

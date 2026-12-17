@@ -6,10 +6,16 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Level_1.unity
-    guid: 3422ddcab4e2b1f4cb1ac41973494752
+    path: Assets/Scenes/Main_Menu.unity
+    guid: 068f174a2bbf1e7469c501f5b268224d
   - enabled: 1
-    path: Assets/Scenes/Gaibi]/gggg.unity
+    path: Assets/Scenes/Levels/Level_1.unity
+    guid: 9188e43f992f56e449eb5de9c0259ac0
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level_2.unity
     guid: eaddc6823bb20d64b8c0082839c109fa
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level_3.unity
+    guid: b0db7edf80915ac47ac5afc5ec0e2bff
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

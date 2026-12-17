@@ -7,6 +7,7 @@ public class Animation_Script : MonoBehaviour
     public Animator animator;
     public SpriteRenderer spriteRenderer;
     public Vector2 velocity;
+    public bool isLaunching;
 
     public float lastXVelocity;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -43,9 +44,17 @@ public class Animation_Script : MonoBehaviour
         Walking();
         Jumping();
         Squidge();
-        if (playerMovement.mouseLaunching.draggingLaunch)
+
+        // Mouse Launching Animation
+        if (playerMovement.mouseLaunching.draggingLaunch && !isLaunching)
         {
             MouseLaunchHold();
+        }
+        if (Input.GetMouseButtonUp(0) && isLaunching)
+        {
+            StartCoroutine(GroundCheck());
+            animator.SetBool("MouseLaunchHoldEnd", true);
+            isLaunching = false;
         }
     }
 
@@ -66,8 +75,25 @@ public class Animation_Script : MonoBehaviour
     // Walking Animation____________________________________________________
     public void Walking()
     {
+        //limits
+        if (playerMovement.playerRb.linearVelocity.y >= 1 && playerMovement.playerRb.linearVelocity.y <= 1)
+        {
+            animator.SetBool("Jump_Cont", true);
+            animator.SetBool("isWalk", false);
+        }
+        if (animator.GetBool("isJump"))
+        {
+            animator.SetBool("Jump_Cont", true);
+            animator.SetBool("isWalk", false);
+        }
+        if (animator.GetBool("MouseLaunchHold"))
+        {
+            animator.SetBool("MouseLaunchHold", true);
+            animator.SetBool("isWalk", false);
+        }
+
         // Walking Animation
-        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D) && playerMovement.playerRb.linearVelocity.y == 0)
+        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D) && playerMovement.playerRb.linearVelocity.y == 0 && !animator.GetBool("isJump") && !animator.GetBool("Jump_Cont") && playerMovement.playerRb.linearVelocityY == 0)
         {
             animator.SetBool("isWalk", true);
         }
@@ -78,7 +104,6 @@ public class Animation_Script : MonoBehaviour
     }
 
     //Jump______________________________________________________
-    
     // Jumping Animation
     public void Jumping()
     {
@@ -93,11 +118,9 @@ public class Animation_Script : MonoBehaviour
     {
         if (playerMovement.playerRb.linearVelocity.y != 0)
         {
+            animator.SetBool("isWalk", false);
             animator.SetBool("Jump_Cont", true);
-        }
-        else
-        {
-            animator.SetBool("JumpLand", true);
+            StartCoroutine(GroundCheck());
         }
     }
     // End Jumping Animation
@@ -110,7 +133,7 @@ public class Animation_Script : MonoBehaviour
 
     public void Squidge()
     {
-        if (Input.GetKey(KeyCode.S))
+        if (Input.GetKey(KeyCode.S) && !animator.GetBool("isWalk") && !animator.GetBool("isJump"))
         {
             animator.SetBool("Squidge", true);
         }
@@ -126,10 +149,7 @@ public class Animation_Script : MonoBehaviour
         if (Input.GetMouseButton(0))
         {
             animator.SetBool("MouseLaunchHold", true);
-        }
-        else if (Input.GetMouseButtonUp(0))
-        {
-            StartCoroutine(GroundCheck());
+            isLaunching = true;
         }
     }
 

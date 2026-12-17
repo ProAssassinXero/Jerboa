@@ -46,11 +46,11 @@ public class Movement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Jumping Velocity Clamp
         if (jumping && !mouseLaunching.isLaunched)
         {
             playerRb.linearVelocityY = Mathf.Clamp(playerRb.linearVelocityY, -Mathf.Infinity, 13);
         }
-        
 
         // If the anchor point script is null, return to avoid errors
         if (anchorPoint.anchor_Point2 == null)
@@ -100,9 +100,10 @@ public class Movement : MonoBehaviour
             // Double Jumping
             if (Input.GetKeyDown(KeyCode.Space) && doubleJump && jumping && !anchorPointScript.anchorPointActive && !doneDoubleJump && !jumping_FU && !mouseLaunching.draggingLaunch && !mouseLaunching.isLaunched)
             {
-                doubleJump_FU = true;
                 jumping = true;
+                doubleJump_FU = true;
                 doneDoubleJump = true;
+                returnToGround = false;
                 mouseLaunching.isLaunched = false;
             }
 
@@ -112,6 +113,7 @@ public class Movement : MonoBehaviour
                 mouseLaunching.draggingLaunch = false;
                 mouseLaunching.isLaunched = false;
                 jumpLaunchCancel = true;
+                returnToGround = false;
             }
 
             // Anchor Point jump disable (Bug Suppression)
@@ -137,7 +139,7 @@ public class Movement : MonoBehaviour
             }
 
             // Jump Rules
-            if (!anchorPointScript.anchorPointActive && !mouseLaunching.draggingLaunch && !mouseLaunching.isLaunched && (jumping || doneDoubleJump))
+            if (!anchorPointScript.anchorPointActive && !mouseLaunching.draggingLaunch && !mouseLaunching.isLaunched && ((jumping && doneDoubleJump) || jumping || jumpLaunchCancel))
             {
                 JumpRules();
             }
@@ -182,8 +184,7 @@ public class Movement : MonoBehaviour
             // Double Jumping
             if (doubleJump_FU)
             {
-                playerRb.linearVelocity = Vector2.zero;
-                playerRb.AddForce(Vector2.up * (jumpForce + 2), ForceMode2D.Impulse);
+                playerRb.linearVelocityY = jumpImpulse;
                 doubleJump_FU = false;
             }
 
@@ -245,7 +246,7 @@ public class Movement : MonoBehaviour
                 returnToGround = true;
             }
             // If the player is falling and hasn't reached the ground yet, apply a downward force to make the fall faster
-            if (playerRb.linearVelocityY < 0 && !returnToGround && !mouseLaunching.isLaunched)
+            if (playerRb.linearVelocityY < 0 && !returnToGround && !mouseLaunching.isLaunched && !doneDoubleJump)
             {
                 playerRb.linearVelocityY = Mathf.Lerp(playerRb.linearVelocityY, fallForce, Time.deltaTime * fallForceTime);
                 returnToGround = true;

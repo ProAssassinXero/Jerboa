@@ -351,8 +351,8 @@ MonoBehaviour:
   moveSpeed: 10
   jumpImpulse: 50
   jumpForce: 8
-  releaseJumpForce: -10
-  fallForce: -250
+  releaseJumpForce: -8
+  fallForce: -300
   fallForceTime: 0.8
   movingLeft: 0
   movingRight: 0
@@ -394,7 +394,7 @@ MonoBehaviour:
   mousePosition: {x: 0, y: 0}
   rigidbody2D: {fileID: 6086403511122801829}
   spriteRenderer: {fileID: 208490373745353551}
-  launchForce: 1000
+  launchForce: 2000
   dragDistance: 0
   isLaunched: 0
   draggingLaunch: 0

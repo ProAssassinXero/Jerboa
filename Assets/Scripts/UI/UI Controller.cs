@@ -40,7 +40,7 @@ public class UIController : MonoBehaviour
         Credits.SetActive(false);
 
     }
-    void Update()
+    private void FixedUpdate()
     {
         // Main menu start game_____________________________________________________________________________
         if (StartGameBool)
@@ -53,7 +53,7 @@ public class UIController : MonoBehaviour
             euler.z = Mathf.Lerp(euler.z, 30, Time.deltaTime * 0.8f);
             mainMenu.transform.eulerAngles = euler;
 
-            playerCharacter.transform.position = Vector2.MoveTowards(playerCharacter.transform.position, new Vector2(playerCharacterStartPosX + 2000, playerCharacter.transform.position.y), Time.deltaTime * 1300f);
+            playerCharacter.transform.position = Vector2.MoveTowards(playerCharacter.transform.position, new Vector2(playerCharacterStartPosX + 6000, playerCharacter.transform.position.y), Time.deltaTime * 1300f);
             playerCharAnimator.SetBool("StartGame", true);
             doneDisable = true;
             returnToMainMenu = false;
@@ -74,7 +74,7 @@ public class UIController : MonoBehaviour
             euler.z = 0;
             mainMenu.transform.eulerAngles = euler;
             mainMenu.transform.position = Vector2.MoveTowards(mainMenu.transform.position, mainMenuStartPos, Time.deltaTime * 1000f);
-            playerCharacter.transform.position = Vector2.MoveTowards(playerCharacter.transform.position, new Vector2(playerCharacterStartPosX, playerCharacter.transform.position.y), Time.deltaTime * 500f);
+            playerCharacter.transform.position = Vector2.MoveTowards(playerCharacter.transform.position, new Vector2(playerCharacterStartPosX, playerCharacter.transform.position.y), Time.deltaTime * 600f);
         }
 
         // Resetting the game state when player character and main menu are back to their starting positions
@@ -84,6 +84,10 @@ public class UIController : MonoBehaviour
             doneDisable = false;
             pressedReset = false;
             returnToMainMenu = false;
+        }
+        if (playerCharacter.transform.position.x >= playerCharacterStartPosX - 1 && playerCharacter.transform.position.x <= playerCharacterStartPosX + 1)
+        {
+            playerCharAnimator.SetBool("StartGame", false);
         }
 
         // Credits & Special Thanks_____________________________________________________________________________
@@ -96,7 +100,6 @@ public class UIController : MonoBehaviour
         {
             Credits.transform.localPosition = new Vector2(Credits.transform.localPosition.x, Mathf.MoveTowards(Credits.transform.localPosition.y, 450f, Time.deltaTime * 1000f));
         }
-
     }
 
     // Main menu_____________________________________________________________________________
@@ -131,12 +134,12 @@ public class UIController : MonoBehaviour
             {
                 playerCharacter.SetActive(true);
                 mainMenu.SetActive(true);
+                playerCharAnimator.SetBool("StartGame", true);
                 playerCharacter.transform.position = new Vector2(playerCharacterStartPosX - 800, playerCharacter.transform.position.y);
                 mainMenu.transform.position = new Vector2(-800, mainMenu.transform.position.y);
                 mainMenu.transform.eulerAngles = new Vector2(mainMenu.transform.eulerAngles.x, mainMenu.transform.eulerAngles.y);
                 resetToNewLocation = false;
                 returnToMainMenu = true;
-                Debug.Log("Return to main menu");
             }
         }
         StopAllCoroutines();
@@ -160,6 +163,19 @@ public class UIController : MonoBehaviour
     public void QuitGame()
     {
         Application.Quit();
-        UnityEditor.EditorApplication.isPlaying = false;
+    }
+
+    // Level Buttons____________________________________________________
+    public void Level_1()
+    {
+        SceneManager.LoadScene(1);
+    }
+    public void Level_2()
+    {
+        SceneManager.LoadScene(2);
+    }
+    public void Level_3()
+    {
+        SceneManager.LoadScene(3);
     }
 }
