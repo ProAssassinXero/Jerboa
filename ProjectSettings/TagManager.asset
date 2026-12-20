@@ -16,6 +16,8 @@ TagManager:
   - LevelSelection
   - Credits
   - PauseMenu
+  - Exit
+  - InGameUI
   layers:
   - Default
   - TransparentFX

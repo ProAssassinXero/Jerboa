@@ -1,6 +1,4 @@
 using System.Collections;
-using Unity.Mathematics;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -177,5 +175,13 @@ public class UIController : MonoBehaviour
     public void Level_3()
     {
         SceneManager.LoadScene(3);
+    }
+    public void Level_4()
+    {
+        SceneManager.LoadScene(4);
+    }
+    public void Level_5()
+    {
+        SceneManager.LoadScene(5);
     }
 }

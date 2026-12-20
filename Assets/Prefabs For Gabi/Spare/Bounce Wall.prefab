@@ -94,6 +94,6 @@ MonoBehaviour:
   playerMovement: {fileID: 0}
   playerDirection: 0
   mouseLaunching: {fileID: 0}
-  bounceForce: 20
+  bounceForce: 30
   bounceUpForce: 30
   bounceDirection: 1

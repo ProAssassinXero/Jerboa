@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Movement : MonoBehaviour
@@ -14,11 +15,14 @@ public class Movement : MonoBehaviour
     public bool CanJump = true;
     public bool doubleJump;
     public bool doneDoubleJump;
+    public bool timedJump;
 
     public float xVelocityClamp;
     public float moveSpeed = 10f;
     public float jumpImpulse = 50f;
     public float jumpForce = 8f;
+    public float trueJumpForce = 30f;
+    public float trueJumpTime = 0.2f;
     public float releaseJumpForce = -10f;
     public float fallForce = -500f;
     public float fallForceTime = 0.8f;
@@ -178,7 +182,13 @@ public class Movement : MonoBehaviour
             // Jumping
             if (jumping_FU)
             {
-                playerRb.linearVelocityY = jumpImpulse;
+                timedJump = true;
+                StartCoroutine(JumpTime());
+            }
+
+            if (timedJump)
+            {
+                playerRb.linearVelocityY = trueJumpForce;
                 jumping_FU = false;
             }
             // Double Jumping
@@ -244,14 +254,15 @@ public class Movement : MonoBehaviour
             {
                 playerRb.linearVelocityY = releaseJumpForce;
                 returnToGround = true;
-            }
-            // If the player is falling and hasn't reached the ground yet, apply a downward force to make the fall faster
-            if (playerRb.linearVelocityY < 0 && !returnToGround && !mouseLaunching.isLaunched && !doneDoubleJump)
-            {
-                playerRb.linearVelocityY = Mathf.Lerp(playerRb.linearVelocityY, fallForce, Time.deltaTime * fallForceTime);
-                returnToGround = true;
+                timedJump = false;
             }
         }
-        
+    }
+
+    public IEnumerator JumpTime()
+    {
+        yield return new WaitForSeconds(trueJumpTime);
+        timedJump = false;
+        playerRb.linearVelocityY = releaseJumpForce;
     }
 }

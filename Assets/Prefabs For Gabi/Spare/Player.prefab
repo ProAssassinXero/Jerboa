@@ -214,6 +214,7 @@ GameObject:
   - component: {fileID: 7914528543314835915}
   - component: {fileID: 550125611701616977}
   - component: {fileID: 2176448910283065580}
+  - component: {fileID: 1523734824015306328}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -286,7 +287,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 330540622, guid: 90343dc0a316db84d9e35cc1f9f0494d, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -294,7 +295,7 @@ SpriteRenderer:
   m_Size: {x: 3.2, y: 3.5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!50 &6086403511122801829
@@ -347,12 +348,15 @@ MonoBehaviour:
   CanJump: 1
   doubleJump: 0
   doneDoubleJump: 0
+  timedJump: 0
   xVelocityClamp: 20
   moveSpeed: 10
   jumpImpulse: 50
   jumpForce: 8
+  trueJumpForce: 20
+  trueJumpTime: 0.3
   releaseJumpForce: -8
-  fallForce: -300
+  fallForce: -200
   fallForceTime: 0.8
   movingLeft: 0
   movingRight: 0
@@ -429,6 +433,7 @@ MonoBehaviour:
   animator: {fileID: 0}
   spriteRenderer: {fileID: 0}
   velocity: {x: 0, y: 0}
+  isLaunching: 0
   lastXVelocity: 0
 --- !u!95 &550125611701616977
 Animator:
@@ -498,3 +503,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.8, y: 1.8}
   m_EdgeRadius: 0
+--- !u!114 &1523734824015306328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5770361128547294533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8072ddceaf88a8540b415da1d1a90eab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Next_Scene
+  currentScene: 0
