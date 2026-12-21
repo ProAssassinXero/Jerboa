@@ -206,14 +206,15 @@ GameObject:
   m_Component:
   - component: {fileID: 1519259346150989972}
   - component: {fileID: 208490373745353551}
+  - component: {fileID: 2176448910283065580}
   - component: {fileID: 6086403511122801829}
+  - component: {fileID: 6864579515328951228}
   - component: {fileID: 6451102958054568831}
   - component: {fileID: 6453737675140104760}
   - component: {fileID: 1080754629651189175}
   - component: {fileID: 6250316447286039708}
   - component: {fileID: 7914528543314835915}
   - component: {fileID: 550125611701616977}
-  - component: {fileID: 2176448910283065580}
   - component: {fileID: 1523734824015306328}
   m_Layer: 0
   m_Name: Player
@@ -298,6 +299,52 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!61 &2176448910283065580
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5770361128547294533}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.07, y: -0.63}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 3.2, y: 3.5}
+    newSize: {x: 3.2, y: 3.5}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.92, y: 2.07}
+  m_EdgeRadius: 0
 --- !u!50 &6086403511122801829
 Rigidbody2D:
   serializedVersion: 5
@@ -325,6 +372,24 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
+--- !u!114 &6864579515328951228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5770361128547294533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b9b59822e752845b32caa1b05ed9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Collider_Controller
+  mouseLaunching: {fileID: 0}
+  playerMovement: {fileID: 0}
+  velocity: {x: 0, y: 0}
+  playerBoxCollider: {fileID: 0}
+  playerBoxScale_Start: {x: 0, y: 0}
+  playerBoxOffset_Start: {x: 0, y: 0}
 --- !u!114 &6451102958054568831
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -344,8 +409,6 @@ MonoBehaviour:
   playerRb: {fileID: 6086403511122801829}
   jumping: 0
   returnToGround: 0
-  highestPoint: {x: 0, y: 0}
-  CanJump: 1
   doubleJump: 0
   doneDoubleJump: 0
   timedJump: 0
@@ -356,8 +419,6 @@ MonoBehaviour:
   trueJumpForce: 20
   trueJumpTime: 0.3
   releaseJumpForce: -8
-  fallForce: -200
-  fallForceTime: 0.8
   movingLeft: 0
   movingRight: 0
   jumping_FU: 0
@@ -457,52 +518,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!61 &2176448910283065580
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5770361128547294533}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: -0.07, y: -0.86}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3.2, y: 3.5}
-    newSize: {x: 3.2, y: 3.5}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 1.8}
-  m_EdgeRadius: 0
 --- !u!114 &1523734824015306328
 MonoBehaviour:
   m_ObjectHideFlags: 0

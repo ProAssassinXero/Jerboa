@@ -18,6 +18,7 @@ TagManager:
   - PauseMenu
   - Exit
   - InGameUI
+  - SpinCollider
   layers:
   - Default
   - TransparentFX

@@ -24,10 +24,6 @@ public class MouseLaunching : MonoBehaviour
         anchorPointManagerScript = GetComponent<Anchor_Point_Manager>();
     }
 
-    void OnMouseDown()
-    {
-    }
-
     void Update()
     {
         if (anchorPointManagerScript.anchor_Point2 == null)

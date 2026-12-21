@@ -11,8 +11,6 @@ public class Movement : MonoBehaviour
     public Rigidbody2D playerRb;
     public bool jumping;
     public bool returnToGround;
-    public Vector2 highestPoint;
-    public bool CanJump = true;
     public bool doubleJump;
     public bool doneDoubleJump;
     public bool timedJump;
@@ -24,11 +22,8 @@ public class Movement : MonoBehaviour
     public float trueJumpForce = 30f;
     public float trueJumpTime = 0.2f;
     public float releaseJumpForce = -10f;
-    public float fallForce = -500f;
-    public float fallForceTime = 0.8f;
 
     [Header("Player Parts")]
-
     public bool movingLeft;
     public bool movingRight;
     public bool jumping_FU;
@@ -93,7 +88,7 @@ public class Movement : MonoBehaviour
             }
 
             // Jumping
-            if (Input.GetKeyDown(KeyCode.Space) && CanJump && !jumping && !returnToGround && !anchorPointScript.anchorPointActive && levelStarted)
+            if (Input.GetKeyDown(KeyCode.Space) && !jumping && !returnToGround && !anchorPointScript.anchorPointActive && levelStarted)
             {
                 jumping_FU = true;
 
@@ -220,7 +215,6 @@ public class Movement : MonoBehaviour
         {
             jumping = false;
             returnToGround = false;
-            highestPoint = transform.position;
             mouseLaunching.onGround = true;
             doneDoubleJump = false;
         }

@@ -27,7 +27,7 @@ public class Animation_Script : MonoBehaviour
 
         if (playerMovement.playerRb.linearVelocityX != 0)
         {
-            lastXVelocity = playerMovement.playerRb.linearVelocityX;
+            lastXVelocity = velocity.x;
         }
 
         // Flip the sprite based on the last X velocity
@@ -164,7 +164,6 @@ public class Animation_Script : MonoBehaviour
             animator.SetBool("isJump", false);
             animator.SetBool("Jump_Cont", false);
             animator.SetBool("JumpLand", true);
-            Debug.Log("Landed");
         }
     }
 
